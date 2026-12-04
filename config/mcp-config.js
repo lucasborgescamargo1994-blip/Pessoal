@@ -11,16 +11,19 @@
    DevTools; use só chaves gratuitas/limitadas (ver README).
    ═══════════════════════════════════════════════════════════════════════════ */
 window.BSOFT_MCP_CONFIG = {
-  "versao": 24,
-  "atualizadoEm": "2026-11-16T13:19:12.260Z",
+  "versao": 25,
+  "atualizadoEm": "2026-12-04T14:58:33.077Z",
   "atualizadoPor": "admin",
   "provedor": {
     "tipo": "openrouter",
     "baseUrl": "https://openrouter.ai/api/v1",
     "chave": [
-      "sk-or-v1-4f5f373376",
-      "08150b806689797fef2f32",
-      "f4e7b62ba4eb967fc47f13850bb4decc"
+      "sk-or-v1-95f8e",
+      "a003f03bf5ef37",
+      "8feedc0bf045e3",
+      "a92bf15da62d33",
+      "0821142c3bca4e",
+      "f3a"
     ]
   },
   "cadeia": [
