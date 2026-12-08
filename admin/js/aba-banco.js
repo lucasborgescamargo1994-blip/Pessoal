@@ -9,7 +9,7 @@
         { t: 'Rotinas', rot: 'Rotinas (telas do sistema)' },
         { t: 'RejeicoesSEFAZ', rot: 'Rejeições SEFAZ' },
         { t: 'machine_learning', rot: 'Conhecimento aprendido (machine_learning)', padrao: ['erro', 'solucao', 'fonte'] },
-        { t: 'StatusServicos', rot: 'Status dos serviços (SEFAZ/ANTT)', dica: 'Atualizado sozinho por uma rotina agendada (Edge Function). Edite só se precisar corrigir algo na mão.' },
+        { t: 'StatusServicos', rot: 'Status dos serviços (SEFAZ/ANTT/Averbação)', dica: 'Atualizado sozinho por uma rotina agendada (Edge Function). Edite só se precisar corrigir algo na mão.' },
         { t: 'respostas_fixas', rot: 'Respostas fixas (legado — não é mais usado)' },
     ];
     const SKIP = new Set(['embedding', 'vetor']);

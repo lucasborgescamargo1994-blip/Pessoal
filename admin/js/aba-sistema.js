@@ -18,7 +18,7 @@
         { t: 'logs', rot: 'Logs', obrig: true },
         { t: 'machine_learning', rot: 'Conhecimento aprendido' },
         { t: 'suporte_novidades', rot: 'Novidades' },
-        { t: 'StatusServicos', rot: 'Status SEFAZ/ANTT', sql: '01_status_servicos.sql' },
+        { t: 'StatusServicos', rot: 'Status SEFAZ/ANTT/Averbação', sql: '01_status_servicos.sql' },
         { t: 'respostas_rapidas', rot: 'Respostas rápidas', sql: '02_respostas_rapidas_e_revisao.sql' },
         { t: 'respostas_rapidas_uso', rot: 'Uso das respostas rápidas (visão)', sql: '02_respostas_rapidas_e_revisao.sql' },
         { t: 'sim_provas', rot: 'Simulador — provas', sql: '06_simulador_provas.sql' },
