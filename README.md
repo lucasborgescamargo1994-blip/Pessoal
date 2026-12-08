@@ -83,7 +83,7 @@ bsoft-suporte-ia/
 │  ├─ simulador-local/     ← simuladorlocal.html: regras.js (juiz por regras, dica, prompt do cliente; testado em Node) e ligacao.js
 │  └─ ui/                  ← interface (abas, Meu Espaço, agenda-*.js, Personalizar, paleta de comandos...)
 ├─ sql/                    ← scripts para rodar no Supabase (01 a 08 e o 03b que desfaz o 03)
-├─ supabase/functions/     ← Edge Functions: status SEFAZ/ANTT (status-sefaz) e token da voz ao vivo (voz-token)
+├─ supabase/functions/     ← Edge Functions: status SEFAZ/ANTT/Averbação (status-sefaz) e token da voz ao vivo (voz-token)
 ├─ tools/                  ← utilitários: servidor-local.bat, atualizar-versao.ps1, verificar-projeto.ps1, gerar-nova-do-beta.js
 ├─ .nojekyll  .gitignore  README.md
 ```
@@ -136,7 +136,7 @@ Todos são seguros para rodar de novo.
 
 | Ordem | Arquivo | Para quê | Obrigatório? |
 |---|---|---|---|
-| 1 | `sql/01_status_servicos.sql` (+ `01b_cron_status_sefaz.sql`, `supabase/functions/status-sefaz`) | Painel de status SEFAZ/ANTT | só se usar o status |
+| 1 | `sql/01_status_servicos.sql` (+ `01b_cron_status_sefaz.sql`, `supabase/functions/status-sefaz`) | Painel de status SEFAZ/ANTT/Averbação | só se usar o status |
 | 2 | `sql/02_respostas_rapidas_e_revisao.sql` | Guarda a **resposta** da IA nos logs, fila de **revisão** e a tabela de **respostas rápidas** | **sim**, para a revisão/respostas rápidas |
 | 3 | `sql/03_seguranca_rls.sql` | Faz o **banco** exigir o login de administrador para editar conteúdo | recomendado (veja [Segurança](#segurança--leia)) |
 | — | `sql/03b_desfazer_rls.sql` | Desfaz o 03 (volta ao banco "aberto") | só se precisar voltar atrás |

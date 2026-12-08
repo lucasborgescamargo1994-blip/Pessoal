@@ -1,16 +1,17 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- Setup da tabela StatusServicos (status SEFAZ / ANTT no topo do app)
+-- Setup da tabela StatusServicos (status SEFAZ / ANTT / Averbação no topo do app)
 -- ═══════════════════════════════════════════════════════════════════════════
 -- Rode este arquivo inteiro no SQL Editor do painel do Supabase, UMA vez,
 -- antes de publicar a Edge Function "status-sefaz".
 --
--- Uma linha por serviço: "sefaz" e "antt", as duas preenchidas sozinhas pela
--- mesma Edge Function agendada "status-sefaz" (30/09/2026: ANTT também
--- virou 100% automático, não tem mais edição manual pelo app).
+-- Uma linha por serviço: "sefaz", "antt" e "averbacao", todas preenchidas
+-- sozinhas pela mesma Edge Function agendada "status-sefaz" (30/09/2026: ANTT
+-- também virou 100% automático; 08/12/2026: Averbação adicionada para checar
+-- os 5 portais de averbação integrados ao sistema).
 -- ═══════════════════════════════════════════════════════════════════════════
 
 create table if not exists "StatusServicos" (
-    servico        text primary key,              -- 'sefaz' ou 'antt'
+    servico        text primary key,              -- 'sefaz', 'antt' ou 'averbacao'
     geral          text not null default 'ok',     -- 'ok' ou 'alerta'
     detalhes       text,                           -- descrição do problema (1 linha por item), null quando geral='ok'
     atualizado_em  timestamptz not null default now(),
@@ -19,8 +20,9 @@ create table if not exists "StatusServicos" (
 
 insert into "StatusServicos" (servico, geral, detalhes)
 values
-    ('sefaz', 'ok', null),
-    ('antt',  'ok', null)
+    ('sefaz',     'ok', null),
+    ('antt',      'ok', null),
+    ('averbacao', 'ok', null)
 on conflict (servico) do nothing;
 
 -- ─────────────────────────────────────────────────────────────────────────
