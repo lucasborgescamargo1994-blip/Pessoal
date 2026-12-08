@@ -44,7 +44,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     carregarRespostasRapidas();   // índice das respostas rápidas aprovadas (não bloqueia o chat)
 
     if (!BSOFT_SIM) {
-        _statusCarregar(); setInterval(_statusCarregar, 5 * 60000); // status SEFAZ/ANTT -- mesmo intervalo da Edge Function agendada
+        _statusCarregar(); setInterval(_statusCarregar, 5 * 60000); // status SEFAZ/ANTT/Averbação -- mesmo intervalo da Edge Function agendada
         // Navegador reduz/pausa setInterval quando a aba fica em segundo plano por um tempo (economia
         // de bateria/CPU) -- então, deixando só o setInterval acima, quem volta pra aba depois de um
         // tempo podia ver um status desatualizado até o próximo disparo. Isso aqui reforça: sempre que

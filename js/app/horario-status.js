@@ -1,4 +1,4 @@
-/* js/app/horario-status.js — Saudação por horário de Brasília e selos Status SEFAZ / ANTT. */
+/* js/app/horario-status.js — Saudação por horário de Brasília e selos Status SEFAZ / ANTT / Averbação. */
 // ═══════════════════════════════════════════════════════════
 //  SAUDAÇÃO POR HORÁRIO DE BRASÍLIA (GMT-3)
 // ═══════════════════════════════════════════════════════════
@@ -33,25 +33,39 @@ function atualizarBadgeHorario() { const badge = document.getElementById('horari
 atualizarBadgeHorario(); setInterval(atualizarBadgeHorario, 60000);
 
 // ═══════════════════════════════════════════════════════════
-//  STATUS SEFAZ / ANTT (badges no cabeçalho)
+//  STATUS SEFAZ / ANTT / AVERBAÇÃO (badges no cabeçalho)
 // ═══════════════════════════════════════════════════════════
-// Os dois preenchidos automaticamente pela mesma Edge Function agendada no Supabase (a cada 5
-// minutos), do lado do servidor -- direto do navegador esbarraria em CORS/bloqueio de rede em
-// ambas as fontes. SEFAZ lê o Monitor Sefaz da Webmania; ANTT lê o selo de status da CIOT Online
-// (health-check deles direto na base da ANTT) -- nenhum painel oficial de disponibilidade em
-// tempo real existe pra ANTT, essa é a melhor aproximação real disponível. Os dois lêem/gravam na
-// mesma tabela "StatusServicos" (1 linha por serviço).
-let _statusServicos = { sefaz: null, antt: null };
+// Todos preenchidos automaticamente pela mesma Edge Function agendada no Supabase (a cada 5
+// minutos), do lado do servidor -- direto do navegador esbarraria em CORS/bloqueio de rede nas
+// fontes. SEFAZ lê o Monitor Sefaz da Webmania; ANTT lê o selo de status da CIOT Online
+// (health-check deles direto na base da ANTT); Averbação verifica a disponibilidade dos 5 portais
+// de averbação integrados ao sistema. Todos lêem/gravam na mesma tabela "StatusServicos"
+// (1 linha por serviço).
+const _STATUS_SERVICOS_META = {
+    sefaz:     { elId: 'statusSefazBadge',     nome: 'SEFAZ' },
+    antt:      { elId: 'statusAnttBadge',      nome: 'ANTT' },
+    averbacao: { elId: 'statusAverbacaoBadge', nome: 'Averbação' },
+};
+const _PORTAIS_AVERBACAO = [
+    { nome: 'ATM Averbação OnLine', url: 'https://averba.com.br/' },
+    { nome: 'AverbePorto',          url: 'https://www.averbeporto.com.br/index.html?comp=5' },
+    { nome: 'Averbei',              url: 'https://app.averbei.com.br/login' },
+    { nome: 'ELT SEG',              url: 'https://eltseg.com.br/' },
+    { nome: 'Senig',                url: 'https://portaldocliente.senig.com.br/' },
+];
+let _statusServicos = { sefaz: null, antt: null, averbacao: null };
+let _statusDocClickHandler = null;
+
 async function _statusCarregar() {
     try {
         const { data, error } = await sb.from('StatusServicos').select('*');
         if (error) throw error;
         (data || []).forEach(row => { _statusServicos[row.servico] = row; });
-    } catch (e) { console.warn('[status] Falha ao carregar status SEFAZ/ANTT:', e); }
+    } catch (e) { console.warn('[status] Falha ao carregar status SEFAZ/ANTT/Averbação:', e); }
     _statusRenderBadges();
 }
 function _statusRenderBadges() {
-    [['sefaz', 'statusSefazBadge', 'SEFAZ'], ['antt', 'statusAnttBadge', 'ANTT']].forEach(([servico, elId, nome]) => {
+    Object.entries(_STATUS_SERVICOS_META).forEach(([servico, { elId, nome }]) => {
         const el = document.getElementById(elId);
         if (!el) return;
         const row = _statusServicos[servico];
@@ -67,38 +81,100 @@ function _statusRenderBadges() {
         }
     });
 }
-function _statusAbrirCard(servico) {
-    const row = _statusServicos[servico];
-    const nome = servico === 'sefaz' ? 'SEFAZ' : 'ANTT';
+function _statusFecharCardAtual() {
     document.getElementById('statusServicoCard')?.remove();
+    if (_statusDocClickHandler) {
+        document.removeEventListener('click', _statusDocClickHandler);
+        _statusDocClickHandler = null;
+    }
+}
+function _statusListaPortaisAverbacaoHtml(row) {
+    const linhasDetalhes = row && row.geral === 'alerta' && row.detalhes
+        ? String(row.detalhes).split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+        : [];
+    const portalTemProblema = (nome) => {
+        const alvo = nome.toLowerCase();
+        return linhasDetalhes.some(l => l.toLowerCase().startsWith(alvo + ':') || l.toLowerCase().includes(alvo));
+    };
+    const algumMapeado = row && row.geral === 'alerta' && _PORTAIS_AVERBACAO.some(p => portalTemProblema(p.nome));
+
+    const itens = _PORTAIS_AVERBACAO.map(p => {
+        let corPonto = '#a8a29e';
+        let rotulo = '';
+        let corRotulo = 'var(--text-muted)';
+        let fundo = 'transparent';
+        if (row) {
+            if (row.geral === 'ok') {
+                corPonto = '#22c55e';
+                rotulo = 'Operante';
+                corRotulo = '#166534';
+            } else if (algumMapeado) {
+                const instavel = portalTemProblema(p.nome);
+                corPonto = instavel ? '#f59e0b' : '#22c55e';
+                rotulo = instavel ? 'Instável' : 'Operante';
+                corRotulo = instavel ? '#92400e' : '#166534';
+                if (instavel) fundo = '#fffbeb';
+            }
+        }
+        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:6px;background:${fundo};">
+            <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;">
+                <span style="width:7px;height:7px;border-radius:50%;background:${corPonto};flex-shrink:0;"></span>
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="color:var(--text);text-decoration:none;font-weight:600;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">${escapeHtml(p.nome)}</a>
+            </span>
+            ${rotulo ? `<span style="font-size:10.5px;font-weight:700;color:${corRotulo};flex-shrink:0;">${rotulo}</span>` : ''}
+        </div>`;
+    }).join('');
+
+    return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;">
+        <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-bottom:2px;">Portais monitorados</div>
+        ${itens}
+    </div>`;
+}
+function _statusAbrirCard(servico) {
+    const meta = _STATUS_SERVICOS_META[servico];
+    if (!meta) return;
+    const existente = document.getElementById('statusServicoCard');
+    if (existente) {
+        const mesmo = existente.dataset.servico === servico;
+        _statusFecharCardAtual();
+        if (mesmo) return;
+    }
+
+    const row = _statusServicos[servico];
+    const nome = meta.nome;
     const card = document.createElement('div');
     card.id = 'statusServicoCard';
+    card.dataset.servico = servico;
     card.className = 'pop-card';
-    const ancora = document.getElementById(servico === 'sefaz' ? 'statusSefazBadge' : 'statusAnttBadge');
+    const ancora = document.getElementById(meta.elId);
     const r = ancora ? ancora.getBoundingClientRect() : { left: 16, bottom: 54, width: 0 };
-    card.style.cssText = `position:fixed;top:${Math.round(r.bottom + 10)}px;left:${Math.max(12, Math.min(Math.round(r.left), window.innerWidth - 360))}px;z-index:3200;max-width:340px;font-size:12.5px;`;
+    card.style.cssText = `position:fixed;top:${Math.round(r.bottom + 10)}px;left:${Math.max(12, Math.min(Math.round(r.left), window.innerWidth - 360))}px;z-index:3200;width:min(340px, calc(100vw - 24px));max-width:340px;font-size:12.5px;`;
     const atualizadoTxt = row?.atualizado_em ? new Date(row.atualizado_em).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }) : '—';
-    const corpo = !row
+    const msgOk = servico === 'averbacao'
+        ? '✅ Todos os portais de averbação operando normalmente.'
+        : '✅ Todos os serviços operando normalmente.';
+    const corpoPrincipal = !row
         ? 'Status ainda não carregado.'
         : row.geral === 'ok'
-        ? '✅ Todos os serviços operando normalmente.'
+        ? msgOk
         : `⚠️ Instabilidade detectada:<div style="margin-top:6px;padding:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;white-space:pre-wrap;font-family:monospace;font-size:11.5px;color:#92400e;">${escapeHtml(row.detalhes || 'Sem detalhes informados.')}</div>`;
+    const extraAverbacao = servico === 'averbacao' ? _statusListaPortaisAverbacaoHtml(row) : '';
     card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <strong style="font-size:13px;">Status ${nome}</strong>
-            <button onclick="document.getElementById('statusServicoCard').remove()" style="border:none;background:none;cursor:pointer;font-size:14px;color:var(--text-muted);">✕</button>
+            <button onclick="_statusFecharCardAtual()" style="border:none;background:none;cursor:pointer;font-size:14px;color:var(--text-muted);">✕</button>
         </div>
-        <div>${corpo}</div>
+        <div>${corpoPrincipal}${extraAverbacao}</div>
         <div style="margin-top:8px;font-size:10.5px;color:var(--text-muted);">Atualizado em: ${atualizadoTxt}</div>
     `;
     document.body.appendChild(card);
     setTimeout(() => {
-        document.addEventListener('click', function _statusFecharCard(e) {
-            if (!card.contains(e.target) && e.target.id !== 'statusSefazBadge' && e.target.id !== 'statusAnttBadge') {
-                card.remove();
-                document.removeEventListener('click', _statusFecharCard);
+        _statusDocClickHandler = function (e) {
+            if (!card.contains(e.target) && !e.target.closest?.('.status-servico-badge')) {
+                _statusFecharCardAtual();
             }
-        });
+        };
+        document.addEventListener('click', _statusDocClickHandler);
     }, 50);
 }
 // Oculta botões desnecessários quando rodando dentro do Copilot (iframe PiP)

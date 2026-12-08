@@ -36,7 +36,7 @@ const Workspace = (() => {
         hintEl.innerHTML = `<span class="th-ic" aria-hidden="true">💡</span><span class="th-tx"><b>Suas ferramentas abrem em abas aqui em cima.</b> Clique em <b>SEFAZ, Regras, Relatórios, Parâmetros…</b> (ou em <b>Ferramentas</b>) para abrir cada uma — o <b>Chat</b> continua aberto e você troca de aba quando quiser.</span><button type="button" class="th-ok">Entendi</button>`;
         tabbarEl.after(hintEl);
         const end = $('#wsEnd', tabbarEl);
-        ['horarioBadge', 'statusSefazBadge', 'statusAnttBadge'].forEach(id => { const n = document.getElementById(id); if (n) end.appendChild(n); });
+        ['horarioBadge', 'statusSefazBadge', 'statusAnttBadge', 'statusAverbacaoBadge'].forEach(id => { const n = document.getElementById(id); if (n) end.appendChild(n); });
         end.insertAdjacentHTML('beforeend', `<span class="tabbar-sep"></span><button class="tb-btn tb-split" id="wsSplit" title="Dividir a tela (Ctrl+\\)" aria-label="Dividir a tela">${icon('split', 17)}</button>`);
         tabsEl = $('#wsTabs'); indEl = $('#wsInd'); ghostsEl = $('#wsGhosts');
 
