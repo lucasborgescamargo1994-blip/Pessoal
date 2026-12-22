@@ -11,8 +11,8 @@
    DevTools; use só chaves gratuitas/limitadas (ver README).
    ═══════════════════════════════════════════════════════════════════════════ */
 window.BSOFT_MCP_CONFIG = {
-  "versao": 25,
-  "atualizadoEm": "2026-12-04T14:58:33.077Z",
+  "versao": 26,
+  "atualizadoEm": "2026-12-22T18:30:44.243Z",
   "atualizadoPor": "admin",
   "provedor": {
     "tipo": "openrouter",
@@ -28,11 +28,7 @@ window.BSOFT_MCP_CONFIG = {
   },
   "cadeia": [
     {
-      "modelo": "ernie-5.5-flash-preview:free",
-      "ativo": true
-    },
-    {
-      "modelo": "cohere/north-mini-code:free",
+      "modelo": "nemotron-3-ultra-550b-a55b:free",
       "ativo": true
     },
     {
@@ -40,7 +36,11 @@ window.BSOFT_MCP_CONFIG = {
       "ativo": true
     },
     {
-      "modelo": "laguna-s-2.1:free",
+      "modelo": "nemotron-3.5-lightning:free",
+      "ativo": true
+    },
+    {
+      "modelo": "lfm-3-1.7b:free",
       "ativo": true
     }
   ],
@@ -56,9 +56,9 @@ window.BSOFT_MCP_CONFIG = {
     "modelo": ""
   },
   "visao": [
-    "nemotron-3.5-super-vl:free",
-    "google/gemma-4-26b-a4b-it:free",
-    "google/gemma-4-31b-it:free"
+    "particle-1:free",
+    "nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "gemma-4-31b-it:free"
   ],
   "embeddings": {
     "modelo": "jina-embeddings-v3",
