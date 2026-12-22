@@ -11,8 +11,8 @@
    DevTools; use só chaves gratuitas/limitadas (ver README).
    ═══════════════════════════════════════════════════════════════════════════ */
 window.BSOFT_MCP_CONFIG = {
-  "versao": 26,
-  "atualizadoEm": "2026-12-22T18:30:44.243Z",
+  "versao": 27,
+  "atualizadoEm": "2026-12-22T18:55:00.000Z",
   "atualizadoPor": "admin",
   "provedor": {
     "tipo": "openrouter",
@@ -28,19 +28,19 @@ window.BSOFT_MCP_CONFIG = {
   },
   "cadeia": [
     {
-      "modelo": "nemotron-3-ultra-550b-a55b:free",
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "ativo": true
     },
     {
-      "modelo": "nemotron-3.5-super-vl:free",
+      "modelo": "nvidia/nemotron-3.5-super-vl:free",
       "ativo": true
     },
     {
-      "modelo": "nemotron-3.5-lightning:free",
+      "modelo": "nvidia/nemotron-3.5-lightning:free",
       "ativo": true
     },
     {
-      "modelo": "lfm-3-1.7b:free",
+      "modelo": "liquid/lfm-3-1.7b:free",
       "ativo": true
     }
   ],
@@ -56,9 +56,15 @@ window.BSOFT_MCP_CONFIG = {
     "modelo": ""
   },
   "visao": [
-    "particle-1:free",
-    "nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "gemma-4-31b-it:free"
+    "google:gemini-3.1-flash-lite",
+    "google:gemini-flash-lite-latest",
+    "google:gemini-3.5-flash-lite",
+    "google:gemini-3-flash-preview",
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "particle-ai/particle-1:free"
   ],
   "embeddings": {
     "modelo": "jina-embeddings-v3",
