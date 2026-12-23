@@ -11,8 +11,8 @@
    DevTools; use só chaves gratuitas/limitadas (ver README).
    ═══════════════════════════════════════════════════════════════════════════ */
 window.BSOFT_MCP_CONFIG = {
-  "versao": 27,
-  "atualizadoEm": "2026-12-22T18:55:00.000Z",
+  "versao": 28,
+  "atualizadoEm": "2026-12-23T20:01:46.904Z",
   "atualizadoPor": "admin",
   "provedor": {
     "tipo": "openrouter",
@@ -28,15 +28,15 @@ window.BSOFT_MCP_CONFIG = {
   },
   "cadeia": [
     {
-      "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "ativo": true
-    },
-    {
       "modelo": "nvidia/nemotron-3.5-super-vl:free",
       "ativo": true
     },
     {
       "modelo": "nvidia/nemotron-3.5-lightning:free",
+      "ativo": true
+    },
+    {
+      "modelo": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "ativo": true
     },
     {
